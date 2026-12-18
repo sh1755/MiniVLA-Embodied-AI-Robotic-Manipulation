@@ -1,0 +1,29 @@
+{
+  "camera_mode": "scene",
+  "camera_width": 640,
+  "camera_height": 480,
+  "camera_fps": 30,
+  "crop": null,
+  "image_size": 64,
+  "rate_hz": 10,
+  "max_step_m": 0.015,
+  "keyboard_step_m": 0.01,
+  "min_motion_m": 0.002,
+  "workspace": null,
+  "workspace_margin_m": 0.02,
+  "max_episode_s": 40,
+  "colours": [
+    "black",
+    "white",
+    "blue",
+    "orange",
+    "yellow"
+  ],
+  "templates": [
+    "pick up the {c} cube",
+    "grab the {c} block",
+    "lift the {c} cube",
+    "please pick the {c} one",
+    "get the {c} cube"
+  ]
+}
