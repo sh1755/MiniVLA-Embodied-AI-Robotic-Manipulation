@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MiniVLA · Embodied AI for robotic manipulation</title>
+<meta name="description" content="Explore a small vision–language–action model for cube picking. See a guided Franka Panda demonstration, examine real replay errors and run the PyBullet experiment.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><nav class="wrap"><a class="brand" href="#home"><i></i>MiniVLA</a><div class="links"><a href="#model">Architecture</a><a href="#lab">Lab demo</a><a href="#results">Results</a><a href="#start">Quick start</a></div><a class="git" href="https://github.com/sh1755/MiniVLA-Embodied-AI-Robotic-Manipulation"><span aria-hidden="true">&lt;/&gt;</span> GitHub</a></nav></header>
+<main id="home">
+<div class="wrap hero">
+<div class="intro"><div class="tag">Embodied AI &nbsp; / &nbsp; Robot learning</div>
+<h1>Mini<span>VLA</span></h1><h2>Teaching a robot to pick<br class="wide"> the cube you name.</h2>
+<p>A camera sees the table. An instruction names a colour. MiniVLA combines both with the robot’s current position to predict the next movement.</p>
+<div class="actions"><a class="btn" href="#lab" id="watch"><b aria-hidden="true">▶</b> Watch lab demo</a><a class="btn ghost" href="#model">Explore the model</a></div>
+<a class="by" href="https://github.com/sh1755">Dr. Sajjad Hussain</a>
+</div>
+<figure><img src="assets/arm.webp" fetchpriority="high" width="1280" height="1174" alt="Illustration of a white robotic arm reaching for a blue cube among five colours"><figcaption>Illustration · “Lift the blue cube”</figcaption></figure>
+</div>
+<div class="wrap facts"><div><strong>5 colours</strong><small>PyBullet scene</small></div><div><strong>64 × 64</strong><small>RGB input pixels</small></div><div><strong>2,398</strong><small>Recorded lab samples</small></div><div><strong>2.9 MB</strong><small>Black-cube checkpoint</small></div></div>
+<section id="model" class="wrap"><div class="tag">Architecture</div><h2>How a sentence becomes a movement</h2>
+<p>Follow one prediction through the network. Select a stage to see what it does.</p>
+<div class="architecture"><div class="path" role="group" aria-label="Model stages">
+<button data-stage="0" aria-pressed="true">Vision<small>CNN</small></button><button data-stage="1">Language<small>GRU</small></button><button data-stage="2">Robot state<small>MLP</small></button>
+<div class="wire"></div><button class="long" data-stage="3">Feature fusion <small>FiLM + concatenation</small></button><div class="link"></div><button class="long" data-stage="4">Action prediction <small>Δx, Δy, Δz and P(close)</small></button>
+</div><article aria-live="polite"><div class="tag" id="kind"></div><h3 id="question"></h3><p id="answer"></p><div id="math"></div></article></div>
+<a class="more" href="https://github.com/sh1755/MiniVLA-Embodied-AI-Robotic-Manipulation#how-the-model-works">Read the equations and worked examples</a></section>
+<div class="night"><section class="wrap lab" id="lab"><div><div class="tag">Inside the lab</div><h2>One pick, frame by frame.</h2><p>In this recording, a human guides the Franka Panda towards the black cube. The gripper closes, then the arm lifts the cube. This is the demonstration used to validate the model.</p>
+<p>The image looks soft because the clip was reconstructed from the same 64 × 64 frames the network sees. Watch how little space the cube occupies as the gripper approaches.</p>
+<div class="seek" aria-label="Jump to video time"><button data-sec="0">0:00 Start</button><button data-sec="8">0:08 Approach</button><button data-sec="16">0:16 Lift</button></div></div>
+<div class="movie"><video controls playsinline preload="metadata" poster="assets/lab.jpg" aria-label="Guided black cube demonstration without audio" src="assets/demonstration.mp4"></video><div class="credit">Demo 0005 &nbsp; / &nbsp; Guided recording &nbsp; / &nbsp; 330 samples</div></div>
+</section></div>
+<section class="wrap" id="results"><div class="tag">Validation replay</div><h2>What did the model learn?</h2>
+<p>Four black-cube recordings supplied 1,520 training examples. A fifth recording supplied 330 validation examples. The blue-cube recording was set aside.</p>
+<div class="plotgrid"><div class="chart"><h3>Movement error by axis</h3><small>Mean absolute error per step · epoch 3</small>
+<div class="bars"><div>X <i style="width:51.39%"></i>1.285 mm</div><div>Y <i style="width:94.31%"></i>2.358 mm</div><div>Z <i style="width:59.96%"></i>1.499 mm</div></div>
+<p>The largest error was along Y. The average across all three axes was 1.71 mm per step.</p></div>
+<div class="chart"><h3>Validation loss</h3><small>Final seven logged epochs · expanded scale</small><div class="lineplot">
+<svg viewBox="0 0 450 180" role="img" aria-label="Validation loss increased from 1.1134 at epoch 24 to 1.1793 at epoch 30"><g id="graph"></g></svg></div>
+<p>Loss reached its minimum of 0.3136 at epoch 3. It rose to 1.1793 by epoch 30, a sign of overfitting.</p></div></div>
+<div class="finding"><strong>59.09%</strong><div><h3>Gripper agreement</h3>At the best checkpoint, the model matched the recorded open or close label on 195 of 330 frames. This measures individual predictions. Autonomous grasp success on hardware remains untested.</div></div>
+<details><summary>View the logged values</summary><div class="scroll"><table><thead><tr><th>Epoch</th><th>Training loss</th><th>Validation loss</th><th>Gripper agreement</th></tr></thead><tbody id="rows"></tbody></table></div><p>The same demonstration was used for checkpoint selection and replay. Evaluation on new recordings is still needed.</p></details></section>
+<div class="pale"><section id="start" class="wrap start"><div><div class="tag">Quick start</div><h2>Run MiniVLA in PyBullet</h2><p>Use Python 3.10 on Linux. Start with a fresh clone, generate demonstrations and train a simulation policy before running the evaluation.</p><a class="btn" href="https://github.com/sh1755/MiniVLA-Embodied-AI-Robotic-Manipulation">Browse source on GitHub</a></div>
+<div class="terminal"><div class="toolbar"><span>Terminal · Bash</span><button id="copy">Copy commands</button></div><pre><code id="commands">git clone https://github.com/sh1755/MiniVLA-Embodied-AI-Robotic-Manipulation.git minivla
+cd minivla
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python 0_check_setup.py --fake
+python 2_record_demos.py --fake --auto 120 --seed 0
+python 3_train.py --epochs 30
+python 4_run_policy.py --fake --auto 30 --seed 2027
+python 6_plot_results.py</code></pre></div></section></div>
+</main><footer class="wrap"><a href="#home" class="brand"><i></i>MiniVLA</a><span>Dr. Sajjad Hussain</span><a href="https://github.com/sh1755/MiniVLA-Embodied-AI-Robotic-Manipulation/blob/main/README.md">Documentation</a></footer>
+<script src="site.js"></script></body></html>
